@@ -18,7 +18,7 @@ The analyzing of the shell_bind_tcp shellcode in the couse shows the general arc
 ## Solution
 
 As first part, we have to create the tcp socket using socketcall (syscall 102). The man page shows us the syntax:
-![socketcall man page](/images/01_bindshell/01_01_man_socketcall.png)
+![socketcall man page](images/01_bindshell/01_01_man_socketcall.png)
 
 
  and socket function=1 for SYS_CONNECT with the following parameters:
