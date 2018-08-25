@@ -184,7 +184,7 @@ This executable can be now be run to spawn the bind shell:
 
 But for a real useable shellcode we have to check if it has no nullbytes and can be injected in another programm. We use objdump for checking the bytes (only a part of the output:
 
-![objdump nullbyte check](images/01_bindshell/netcat.png)
+![objdump nullbyte check](images/01_bindshell/objdump.png)
 
 And with the following command wie create the copyable byte representation:
 ```
