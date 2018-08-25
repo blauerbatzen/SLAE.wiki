@@ -38,7 +38,7 @@ The code from assingment #1 is modified to represent the change from bind/listen
 	int 0x80	;run syscall
 ```
 
-Address and Port an easily be changed by putting them (in reverse Hexe encoding) in the marked positions.
+Address and Port can easily be changed by putting them (in reverse Hexe encoding) in the marked positions.
 
 The complete shellcode is available in the repository.
 
