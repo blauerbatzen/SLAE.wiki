@@ -19,9 +19,27 @@ The analyzing of the shell_bind_tcp shellcode in the couse shows the general arc
 
 As first part, we have to create the tcp socket using socketcall (syscall 102). The man page shows us the syntax:
 ![socketcall man page](images/01_bindshell/01_01_man_socketcall.png)
+We for all the following socket steps, we have to use the same syscall caocketcall but different socketcall functions. The arguments for the different functions have to be pushed to the stack.
 
+Lets start with creating the tcp "base" socket using socket function=1 for SYS_SOCKET. Here too the man page gives us the necessary information:
 
- and socket function=1 for SYS_CONNECT with the following parameters:
+```
+SOCKET(2)                            Linux Programmer's Manual                           SOCKET(2)
+
+NAME
+       socket - create an endpoint for communication
+
+SYNOPSIS
+       #include <sys/types.h>          /* See NOTES */
+       #include <sys/socket.h>
+
+       int socket(int domain, int type, int protocol);
+
+DESCRIPTION
+       socket() creates an endpoint for communication and returns a descriptor.
+
+```
+So we apply the SYS_SOCKET "subcall" with the following parameters:
 * protocol=0 for IPPROTO_IP
 * type=1 for SOCK_STREAM
 * domain=2 for AF_INET
@@ -44,6 +62,7 @@ As first part, we have to create the tcp socket using socketcall (syscall 102). 
 	
 	mov esi, eax	;save socket file descriptor
 ```
+Next step is binding this socket to a tcp port.
 ## Test
 The Shellcode works as expected:
 
