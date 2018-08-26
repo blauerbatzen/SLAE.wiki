@@ -165,10 +165,11 @@ int main(int argc, char **argv)
 }
 ```
 
-In out full demo setup it takes the password if one is provided and calls the following function:
+In out full demo setup it takes the password if one is provided and calls the following functions:
 1. scrambleIV (if password)
 2. encrypt
 3. decrypt
+
 Finally it gives control to the decrypted shellcode. We test it with the existing execve-stack shellcode for invoking /bin/sh:
 
 ```
@@ -260,4 +261,4 @@ $ exit
 sebi@slae:~/07_crypter$ 
 ```
 
-In the first try no password was supplied and the shellcode was decrypted wrong. In the second try the correct password from above was used and the shellcode worked as expected :).
+In the first try no password was supplied and the shellcode was decrypted wrong. In the second try the correct password from above was used and the shellcode worked as expected :). The code is in the [repository](https://github.com/blauerbatzen/SLAE/tree/master/07_crypter).
