@@ -67,4 +67,4 @@ After setting up the listener we execute the programm:
 
 It works as expected :)
 
-All files can be found in the [repository](https://github.com/blauerbatzen/SLAE/tree/master/02revshell).
+All files can be found in the [repository](https://github.com/blauerbatzen/SLAE/tree/master/02_revshell).
